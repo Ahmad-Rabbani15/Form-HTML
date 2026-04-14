@@ -1,72 +1,57 @@
-const form = document.getElementById('mainForm');
+const form = document.getElementById('registrationForm');
 const btn = document.getElementById('btnSubmit');
 const statusBox = document.getElementById('statusMessage');
 
-form.addEventListener('submit', function (e) {
+form.addEventListener('submit', function(e) {
     e.preventDefault();
+    
+    let isValid = true;
+    const requiredInputs = form.querySelectorAll('input[required], select[required]');
 
-    let isAllValid = true;
-    const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+    // Reset error UI
+    requiredInputs.forEach(input => input.parentElement.classList.remove('invalid'));
 
-    // 1. Validasi manual semua field
-    inputs.forEach(input => {
-        const group = input.parentElement;
-        if (input.value.trim() === "") {
-            group.classList.add('invalid');
-            isAllValid = false;
-        } else {
-            group.classList.remove('invalid');
-        }
-
-        // Cek format email khusus
-        if (input.type === 'email' && input.value !== "") {
-            const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!pattern.test(input.value)) {
-                group.classList.add('invalid');
-                isAllValid = false;
-            }
+    // Validasi input kosong
+    requiredInputs.forEach(input => {
+        if (!input.value.trim()) {
+            input.parentElement.classList.add('invalid');
+            isValid = false;
         }
     });
 
-    if (!isAllValid) {
-        showStatus("Harap lengkapi formulir dengan benar!", "error");
+    if (!isValid) {
+        showStatus("Mohon lengkapi semua data yang bertanda bintang.", "error");
         return;
     }
 
-    // 2. Jika valid, kirim data via AJAX
+    // Kirim Data via AJAX
     btn.disabled = true;
-    btn.innerText = "Mengirim...";
+    btn.innerText = "Memproses...";
 
     const formData = new FormData(form);
-    const dataObj = Object.fromEntries(formData.entries());
+    const object = Object.fromEntries(formData.entries());
 
     fetch(form.action, {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-        },
-        body: JSON.stringify(dataObj)
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(object)
     })
-    .then(async (response) => {
-        if (response.ok) {
-            showStatus("🎉 Pendaftaran Berhasil Terkirim!", "success");
+    .then(async (res) => {
+        if (res.ok) {
+            showStatus("Sukses! Data pendaftaran Anda sudah kami terima.", "success");
             form.reset();
         } else {
-            const errorData = await response.json();
-            showStatus("Gagal: " + errorData.message, "error");
+            showStatus("Gagal mengirim. Silakan coba lagi.", "error");
         }
     })
-    .catch(() => {
-        showStatus("Terjadi kesalahan koneksi.", "error");
-    })
+    .catch(() => showStatus("Koneksi terputus.", "error"))
     .finally(() => {
         btn.disabled = false;
-        btn.innerText = "Daftar Sekarang";
+        btn.innerText = "Konfirmasi Pendaftaran";
     });
 });
 
 function showStatus(msg, type) {
     statusBox.innerText = msg;
-    statusBox.className = `status-box status-${type}`;
+    statusBox.className = `status-box ${type}`;
 }

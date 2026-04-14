@@ -3,60 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Workshop Content Creator Masterclass</title>
+    <title>Registrasi Masterclass Content Creator</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="bg-decoration"></div>
-
     <div class="container">
         <div class="form-card">
             <div class="form-header">
-                <h1>Content Creator <span>Masterclass</span></h1>
-                <p>Mulai karir kreatifmu dan pelajari cara viral!</p>
+                <h1>Content Creator <span>Masterclass 2024</span></h1>
+                <p>Lengkapi formulir di bawah untuk mengamankan kursi Anda.</p>
             </div>
 
-            <!-- Ganti emailkamu@gmail.com dengan email asli kamu -->
-            <form action="https://formsubmit.co/abbaar20@gmail.com" method="POST" id="mainForm">
-                
-                <!-- Hidden Configuration for FormSubmit -->
-                <input type="hidden" name="_subject" value="Pendaftaran Baru: Workshop Content Creator">
+            <form action="https://formsubmit.co/abbaar20@gmail.com" method="POST" id="registrationForm">
+                <!-- Konfigurasi FormSubmit -->
+                <input type="hidden" name="_subject" value="Pendaftaran Baru: Masterclass Content Creator">
                 <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_template" value="table">
 
-                <div class="input-group">
-                    <label for="name">Nama Lengkap</label>
-                    <input type="text" name="Nama" id="name" placeholder="Masukkan nama lengkap" required>
-                    <span class="error-msg">Nama tidak boleh kosong!</span>
+                <!-- BAGIAN 1: INFORMASI PRIBADI -->
+                <div class="form-section">
+                    <h3><span class="step">1</span> Informasi Pribadi</h3>
+                    <div class="grid-row">
+                        <div class="input-group">
+                            <label>Nama Lengkap</label>
+                            <input type="text" name="Nama_Lengkap" placeholder="Contoh: Andi Wijaya" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Nomor WhatsApp</label>
+                            <input type="tel" name="WhatsApp" placeholder="0812xxxx" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Email Aktif</label>
+                        <input type="email" name="Email" placeholder="andi@email.com" required>
+                    </div>
                 </div>
 
-                <div class="input-group">
-                    <label for="email">Email</label>
-                    <input type="email" name="Email" id="email" placeholder="email@contoh.com" required>
-                    <span class="error-msg">Email tidak valid!</span>
+                <!-- BAGIAN 2: PROFIL KREATOR -->
+                <div class="form-section">
+                    <h3><span class="step">2</span> Profil & Sosial Media</h3>
+                    <div class="grid-row">
+                        <div class="input-group">
+                            <label>Platform Utama</label>
+                            <select name="Platform_Utama" required>
+                                <option value="">-- Pilih --</option>
+                                <option value="TikTok">TikTok</option>
+                                <option value="Instagram">Instagram</option>
+                                <option value="YouTube">YouTube</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Username / Handle</label>
+                            <input type="text" name="Handle_Sosmed" placeholder="@username" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Niche / Bidang Konten</label>
+                        <select name="Niche_Konten" required>
+                            <option value="">-- Pilih Bidang --</option>
+                            <option value="Edukasi">Edukasi / Tutorial</option>
+                            <option value="Hiburan">Hiburan / Komedi</option>
+                            <option value="Tech">Teknologi / Gadget</option>
+                            <option value="Lifestyle">Lifestyle / Vlog</option>
+                            <option value="Food">Kuliner / Masak</option>
+                        </select>
+                    </div>
                 </div>
 
-                <div class="input-group">
-                    <label for="platform">Platform Fokus</label>
-                    <select name="Platform" id="platform" required>
-                        <option value="">-- Pilih Platform --</option>
-                        <option value="TikTok">TikTok</option>
-                        <option value="Instagram">Instagram</option>
-                        <option value="YouTube">YouTube</option>
-                        <option value="LinkedIn">LinkedIn</option>
-                    </select>
-                    <span class="error-msg">Pilih salah satu platform!</span>
+                <!-- BAGIAN 3: PILIHAN WORKSHOP -->
+                <div class="form-section">
+                    <h3><span class="step">3</span> Detail Workshop</h3>
+                    <div class="input-group">
+                        <label>Level Kemampuan Saat Ini</label>
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="Level" value="Pemula" required> Pemula
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="Level" value="Menengah"> Menengah
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="Level" value="Profesional"> Profesional
+                            </label>
+                        </div>
+                    </div>
+                    <div class="grid-row">
+                        <div class="input-group">
+                            <label>Metode Belajar</label>
+                            <select name="Metode" required>
+                                <option value="Online">Online (Zoom)</option>
+                                <option value="Offline">Offline (Tatap Muka)</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Pilihan Sesi</label>
+                            <select name="Sesi" required>
+                                <option value="Pagi">Pagi (09:00 - 12:00)</option>
+                                <option value="Siang">Siang (13:00 - 16:00)</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="input-group">
-                    <label for="message">Mengapa ingin ikut?</label>
-                    <textarea name="Alasan" id="message" rows="3" placeholder="Ceritakan singkat motivasimu..." required></textarea>
-                    <span class="error-msg">Kolom ini wajib diisi!</span>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">Saya menyetujui syarat dan ketentuan yang berlaku.</label>
                 </div>
 
-                <button type="submit" id="btnSubmit" class="btn-submit">Daftar Sekarang</button>
+                <button type="submit" id="btnSubmit" class="btn-submit">Konfirmasi Pendaftaran</button>
             </form>
 
             <div id="statusMessage" class="status-box"></div>
