@@ -1,57 +1,61 @@
-const form = document.getElementById('registrationForm');
-const btn = document.getElementById('btnSubmit');
-const statusBox = document.getElementById('statusMessage');
+const proForm = document.getElementById('proForm');
+const submitBtn = document.getElementById('submitBtn');
+const statusDiv = document.getElementById('status');
 
-form.addEventListener('submit', function(e) {
+proForm.addEventListener('submit', function(e) {
     e.preventDefault();
-    
+
     let isValid = true;
-    const requiredInputs = form.querySelectorAll('input[required], select[required]');
+    const inputs = proForm.querySelectorAll('input, select');
 
-    // Reset error UI
-    requiredInputs.forEach(input => input.parentElement.classList.remove('invalid'));
-
-    // Validasi input kosong
-    requiredInputs.forEach(input => {
-        if (!input.value.trim()) {
-            input.parentElement.classList.add('invalid');
+    // 1. Validasi
+    inputs.forEach(input => {
+        input.classList.remove('shake');
+        if (!input.value) {
             isValid = false;
+            input.classList.add('shake');
         }
     });
 
-    if (!isValid) {
-        showStatus("Mohon lengkapi semua data yang bertanda bintang.", "error");
-        return;
-    }
+    if (!isValid) return;
 
-    // Kirim Data via AJAX
-    btn.disabled = true;
-    btn.innerText = "Memproses...";
+    // 2. Loading State
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = `Mengirim... <i class="fas fa-spinner fa-spin"></i>`;
 
-    const formData = new FormData(form);
-    const object = Object.fromEntries(formData.entries());
+    // 3. Kirim via FormSubmit AJAX
+    const formData = new FormData(proForm);
+    const data = Object.fromEntries(formData.entries());
 
-    fetch(form.action, {
+    fetch(proForm.action, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(object)
+        body: JSON.stringify(data)
     })
-    .then(async (res) => {
-        if (res.ok) {
-            showStatus("Sukses! Data pendaftaran Anda sudah kami terima.", "success");
-            form.reset();
+    .then(response => {
+        if (response.ok) {
+            // EFEK CONFETTI (PERAYAAN)
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#6366f1', '#a855f7', '#ffffff']
+            });
+
+            statusDiv.innerHTML = "🎉 Pendaftaran Berhasil! Cek email kamu.";
+            statusDiv.className = "success-msg";
+            proForm.reset();
         } else {
-            showStatus("Gagal mengirim. Silakan coba lagi.", "error");
+            statusDiv.innerHTML = "Terjadi kesalahan. Coba lagi.";
+            statusDiv.className = "error-msg";
         }
     })
-    .catch(() => showStatus("Koneksi terputus.", "error"))
+    .catch(() => {
+        statusDiv.innerHTML = "Koneksi bermasalah.";
+        statusDiv.className = "error-msg";
+    })
     .finally(() => {
-        btn.disabled = false;
-        btn.innerText = "Konfirmasi Pendaftaran";
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `Daftar Sekarang <i class="fas fa-arrow-right"></i>`;
     });
 });
-
-function showStatus(msg, type) {
-    statusBox.innerText = msg;
-    statusBox.className = `status-box ${type}`;
-}
