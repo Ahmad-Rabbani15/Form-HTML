@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop Content Creator Masterclass</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-decoration"></div>
+
+    <div class="container">
+        <div class="form-card">
+            <div class="form-header">
+                <h1>Content Creator <span>Masterclass</span></h1>
+                <p>Mulai karir kreatifmu dan pelajari cara viral!</p>
+            </div>
+
+            <!-- Ganti emailkamu@gmail.com dengan email asli kamu -->
+            <form action="https://formsubmit.co/abbaar20@gmail.com" method="POST" id="mainForm">
+                
+                <!-- Hidden Configuration for FormSubmit -->
+                <input type="hidden" name="_subject" value="Pendaftaran Baru: Workshop Content Creator">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+
+                <div class="input-group">
+                    <label for="name">Nama Lengkap</label>
+                    <input type="text" name="Nama" id="name" placeholder="Masukkan nama lengkap" required>
+                    <span class="error-msg">Nama tidak boleh kosong!</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" name="Email" id="email" placeholder="email@contoh.com" required>
+                    <span class="error-msg">Email tidak valid!</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="platform">Platform Fokus</label>
+                    <select name="Platform" id="platform" required>
+                        <option value="">-- Pilih Platform --</option>
+                        <option value="TikTok">TikTok</option>
+                        <option value="Instagram">Instagram</option>
+                        <option value="YouTube">YouTube</option>
+                        <option value="LinkedIn">LinkedIn</option>
+                    </select>
+                    <span class="error-msg">Pilih salah satu platform!</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="message">Mengapa ingin ikut?</label>
+                    <textarea name="Alasan" id="message" rows="3" placeholder="Ceritakan singkat motivasimu..." required></textarea>
+                    <span class="error-msg">Kolom ini wajib diisi!</span>
+                </div>
+
+                <button type="submit" id="btnSubmit" class="btn-submit">Daftar Sekarang</button>
+            </form>
+
+            <div id="statusMessage" class="status-box"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

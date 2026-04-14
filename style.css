@@ -1,0 +1,175 @@
+:root {
+    --primary: #ff4757;
+    --primary-hover: #ff6b81;
+    --dark: #2f3542;
+    --bg: #f1f2f6;
+    --error: #eb4d4b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.bg-decoration {
+    position: fixed;
+    top: -10%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: var(--primary);
+    filter: blur(100px);
+    opacity: 0.2;
+    z-index: -1;
+    border-radius: 50%;
+}
+
+.container {
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+}
+
+.form-card {
+    background: white;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    transform: translateY(0);
+    transition: all 0.3s ease;
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-header h1 {
+    font-size: 1.6rem;
+    color: var(--dark);
+    line-height: 1.2;
+}
+
+.form-header h1 span {
+    color: var(--primary);
+    display: block;
+}
+
+.form-header p {
+    font-size: 0.9rem;
+    color: #747d8c;
+    margin-top: 10px;
+}
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 6px;
+}
+
+.input-group input, 
+.input-group select, 
+.input-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #edeff2;
+    border-radius: 12px;
+    outline: none;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus, 
+.input-group select:focus, 
+.input-group textarea:focus {
+    border-color: var(--primary);
+}
+
+/* Validasi UI */
+.input-group.invalid input, 
+.input-group.invalid select, 
+.input-group.invalid textarea {
+    border-color: var(--error);
+    background-color: #fff5f5;
+    animation: shake 0.4s ease;
+}
+
+.error-msg {
+    color: var(--error);
+    font-size: 0.75rem;
+    display: none;
+    margin-top: 5px;
+}
+
+.input-group.invalid .error-msg {
+    display: block;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 15px rgba(255, 71, 87, 0.3);
+}
+
+.btn-submit:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.btn-submit:disabled {
+    background-color: #ced4da;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.status-box {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 0.9rem;
+    display: none;
+}
+
+.status-success {
+    display: block;
+    background: #e3faf3;
+    color: #0ca678;
+}
+
+.status-error {
+    display: block;
+    background: #fff5f5;
+    color: #e03131;
+}
